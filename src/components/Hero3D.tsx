@@ -1,5 +1,5 @@
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Sphere, MeshDistortMaterial, Float } from "@react-three/drei";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Float } from "@react-three/drei";
 import { motion } from "framer-motion";
 import { useRef } from "react";
 import * as THREE from "three";
@@ -7,18 +7,27 @@ import * as THREE from "three";
 const AnimatedSphere = () => {
   const meshRef = useRef<THREE.Mesh>(null);
 
+  useFrame((state) => {
+    if (meshRef.current) {
+      meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime) * 0.2;
+      meshRef.current.rotation.y = state.clock.elapsedTime * 0.5;
+      meshRef.current.position.y = Math.sin(state.clock.elapsedTime) * 0.1;
+    }
+  });
+
   return (
-    <Float speed={1.4} rotationIntensity={1} floatIntensity={2}>
-      <Sphere ref={meshRef} args={[1, 100, 200]} scale={2.5}>
-        <MeshDistortMaterial
+    <Float speed={1.4} rotationIntensity={0.5} floatIntensity={1}>
+      <mesh ref={meshRef} scale={2.5}>
+        <icosahedronGeometry args={[1, 4]} />
+        <meshStandardMaterial
           color="#00CCFF"
-          attach="material"
-          distort={0.5}
-          speed={2}
           transparent
           opacity={0.8}
+          wireframe={false}
+          roughness={0.1}
+          metalness={0.9}
         />
-      </Sphere>
+      </mesh>
     </Float>
   );
 };
@@ -28,16 +37,24 @@ const Hero3D = () => {
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
       <div className="absolute inset-0 -z-10">
-        <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+        <Canvas 
+          camera={{ position: [0, 0, 5], fov: 75 }}
+          gl={{ antialias: true, alpha: true }}
+          onCreated={({ gl }) => {
+            gl.setClearColor(0x000000, 0);
+          }}
+        >
           <ambientLight intensity={0.5} />
-          <pointLight position={[10, 10, 10]} intensity={1.2} />
-          <pointLight position={[-10, -10, -10]} intensity={0.8} color="#B347D9" />
+          <directionalLight position={[10, 10, 10]} intensity={1.2} color="#00CCFF" />
+          <directionalLight position={[-10, -10, -10]} intensity={0.8} color="#B347D9" />
           <AnimatedSphere />
           <OrbitControls
             enableZoom={false}
             enablePan={false}
             autoRotate
             autoRotateSpeed={0.5}
+            maxPolarAngle={Math.PI}
+            minPolarAngle={0}
           />
         </Canvas>
       </div>
