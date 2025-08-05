@@ -1,0 +1,146 @@
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Sphere, MeshDistortMaterial, Float } from "@react-three/drei";
+import { motion } from "framer-motion";
+import { useRef } from "react";
+import * as THREE from "three";
+
+const AnimatedSphere = () => {
+  const meshRef = useRef<THREE.Mesh>(null);
+
+  return (
+    <Float speed={1.4} rotationIntensity={1} floatIntensity={2}>
+      <Sphere ref={meshRef} args={[1, 100, 200]} scale={2.5}>
+        <MeshDistortMaterial
+          color="#00CCFF"
+          attach="material"
+          distort={0.5}
+          speed={2}
+          transparent
+          opacity={0.8}
+        />
+      </Sphere>
+    </Float>
+  );
+};
+
+const Hero3D = () => {
+  return (
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* 3D Background */}
+      <div className="absolute inset-0 -z-10">
+        <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+          <ambientLight intensity={0.5} />
+          <pointLight position={[10, 10, 10]} intensity={1.2} />
+          <pointLight position={[-10, -10, -10]} intensity={0.8} color="#B347D9" />
+          <AnimatedSphere />
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            autoRotate
+            autoRotateSpeed={0.5}
+          />
+        </Canvas>
+      </div>
+
+      {/* Hero Content */}
+      <div className="container mx-auto px-6 text-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="max-w-4xl mx-auto"
+        >
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-5xl md:text-7xl font-bold mb-6 text-gradient-neon"
+          >
+            Welcome to My
+            <br />
+            <span className="text-gradient-aurora">Digital Universe</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto"
+          >
+            Full-Stack Developer • Creative Technologist • Problem Solver
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <motion.button
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-lg glow-cyan hover:glow-intense transition-all duration-300"
+              onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              View My Work
+            </motion.button>
+            
+            <motion.button
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-4 border border-primary text-primary rounded-lg font-semibold text-lg hover:bg-primary/10 transition-all duration-300"
+              onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              Get In Touch
+            </motion.button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="mt-16"
+          >
+            <p className="text-sm text-muted-foreground mb-4">Scroll to explore</p>
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="w-6 h-10 border-2 border-primary rounded-full mx-auto flex justify-center"
+            >
+              <motion.div
+                animate={{ y: [0, 12, 0] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="w-1 h-3 bg-primary rounded-full mt-2"
+              />
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Floating Tech Stack Icons */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.5 }}
+        className="absolute bottom-10 left-10 hidden lg:block"
+      >
+        <div className="flex flex-col space-y-4">
+          {["React", "Three.js", "TypeScript", "Node.js"].map((tech, index) => (
+            <motion.div
+              key={tech}
+              initial={{ x: -50, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 1.5 + index * 0.1 }}
+              whileHover={{ scale: 1.1, x: 5 }}
+              className="px-3 py-2 bg-card/50 backdrop-blur-sm border border-border rounded-lg text-sm font-mono text-primary"
+            >
+              {tech}
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+export default Hero3D;
