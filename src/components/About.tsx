@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Code, Coffee, Heart, Lightbulb } from "lucide-react";
+import MyImage from "../../public/image/Snapchat-2056828876.jpg";
 
 const About = () => {
   const ref = useRef(null);
@@ -22,9 +23,9 @@ const About = () => {
   };
 
   const stats = [
-    { icon: Code, value: "50+", label: "Projects Completed" },
-    { icon: Coffee, value: "1000+", label: "Cups of Coffee" },
-    { icon: Heart, value: "5+", label: "Years Experience" },
+    { icon: Code, value: "10+", label: "Projects Completed" },
+    { icon: Coffee, value: "200+", label: "Cups of Coffee" },
+    { icon: Heart, value: "1+", label: "Years Experience" },
     { icon: Lightbulb, value: "∞", label: "Ideas Generated" },
   ];
 
@@ -55,20 +56,14 @@ const About = () => {
                   variants={itemVariants}
                   className="text-lg text-foreground leading-relaxed"
                 >
-                  Hello! I'm a passionate full-stack developer with a love for creating 
-                  innovative digital solutions. My journey in tech started with curiosity 
-                  and has evolved into a career dedicated to building exceptional user 
-                  experiences.
+                  Hello! I'm a passionate and detail-oriented full-stack web developer with hands-on experience in building dynamic, responsive, and user-centric web applications. My journey in tech began with curiosity and has evolved into a mission to craft clean, scalable, and high-performing solutions across the stack.
                 </motion.p>
                 
                 <motion.p
                   variants={itemVariants}
                   className="text-lg text-foreground leading-relaxed"
                 >
-                  I specialize in React, Node.js, and modern web technologies, always 
-                  staying at the forefront of industry trends. When I'm not coding, 
-                  you'll find me exploring new technologies, contributing to open source, 
-                  or mentoring aspiring developers.
+                  I specialize in React.js, Java, Spring Boot, and MySQL, and have also worked with ASP.NET Web API, giving me a well-rounded understanding of both frontend and backend technologies. I enjoy developing intuitive UIs with frameworks like Ant Design, as well as designing secure RESTful APIs and optimizing databases.
                 </motion.p>
               </div>
 
@@ -78,11 +73,12 @@ const About = () => {
                 </h3>
                 <ul className="space-y-3">
                   {[
-                    "Frontend Development with React & TypeScript",
-                    "Backend Development with Node.js & Express",
-                    "Database Design & Optimization",
-                    "UI/UX Design & Prototyping",
-                    "DevOps & Cloud Architecture",
+                    "Frontend Development using React.js, HTML, CSS, and JavaScript",
+                    "Backend Development with Java, Spring Boot, and ASP.NET Web API (C#)",
+                    "Database Design & Management with MySQL and Microsoft SQL Server",
+                    "Version Control & Collaboration using GitHub and GitLab",
+                    "Building and Integrating RESTful APIs",
+                    "Deployment & Maintenance of live web applications"
                   ].map((skill, index) => (
                     <motion.li
                       key={skill}
@@ -106,7 +102,8 @@ const About = () => {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-50" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-6xl text-primary/50 font-mono">{"< />"}</div>
+                  {/* <div className="text-6xl text-primary/50 font-mono">{"< />"}</div> */}
+                  <img src={MyImage} alt="Image" />
                 </div>
                 <div className="absolute inset-0 border-2 border-primary/20 rounded-2xl animate-pulse-slow" />
               </motion.div>

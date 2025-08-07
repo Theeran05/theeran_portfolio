@@ -37,7 +37,7 @@ const Hero3D = () => {
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
       <div className="absolute inset-0 -z-10">
-        <Canvas 
+        <Canvas
           camera={{ position: [0, 0, 5], fov: 75 }}
           gl={{ antialias: true, alpha: true }}
           onCreated={({ gl }) => {
@@ -67,7 +67,7 @@ const Hero3D = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-4xl mx-auto"
         >
-          <motion.h1
+          {/* <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -76,7 +76,29 @@ const Hero3D = () => {
             Welcome to My
             <br />
             <span className="text-gradient-aurora">Digital Universe</span>
+          </motion.h1> */}
+          {/* <motion.h1
+            className="text-5xl md:text-7xl font-bold mb-6 leading-tight antialiased text-gradient-neon"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Welcome to My
+            <br />
+            <span className="text-gradient-aurora">Digital Universe</span>
+          </motion.h1> */}
+          <motion.h1
+            className="mt-16 text-4xl sm:mt-0 sm:text-5xl md:text-7xl font-bold mb-6 leading-tight antialiased text-gradient-neon text-center"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Welcome to My
+            <br />
+            <span className="text-gradient-aurora">Portfolio Webside</span>
           </motion.h1>
+
+
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -84,7 +106,7 @@ const Hero3D = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            Full-Stack Developer • Creative Technologist • Problem Solver
+            Full-Stack Web Developer
           </motion.p>
 
           <motion.div
@@ -101,7 +123,7 @@ const Hero3D = () => {
             >
               View My Work
             </motion.button>
-            
+
             <motion.button
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
@@ -142,7 +164,7 @@ const Hero3D = () => {
         className="absolute bottom-10 left-10 hidden lg:block"
       >
         <div className="flex flex-col space-y-4">
-          {["React", "Three.js", "TypeScript", "Node.js"].map((tech, index) => (
+          {["React", "ASP.Net Web API", "Spring boot", "Mysql","SQL Server"].map((tech, index) => (
             <motion.div
               key={tech}
               initial={{ x: -50, opacity: 0 }}

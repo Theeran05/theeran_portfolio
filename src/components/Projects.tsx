@@ -15,7 +15,7 @@ const Projects = () => {
       tech: ["React", "Node.js", "PostgreSQL", "Stripe", "AWS"],
       image: "gradient-1",
       github: "#",
-      live: "#",
+      live: "https://apijava-50030039749.development.catalystappsail.in",
       featured: true,
     },
     {
@@ -25,7 +25,7 @@ const Projects = () => {
       image: "gradient-2",
       github: "#",
       live: "#",
-      featured: true,
+      featured: false,
     },
     {
       title: "Task Management System",
@@ -128,6 +128,7 @@ const Projects = () => {
                     <div className="flex space-x-2">
                       <motion.a
                         href={project.github}
+                        target="_blank"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         className="p-2 bg-background/80 backdrop-blur-sm border border-border rounded-lg hover:border-primary transition-colors"
@@ -137,6 +138,7 @@ const Projects = () => {
                       </motion.a>
                       <motion.a
                         href={project.live}
+                        target="_blank"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
                         className="p-2 bg-background/80 backdrop-blur-sm border border-border rounded-lg hover:border-primary transition-colors"

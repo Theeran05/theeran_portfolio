@@ -1,11 +1,16 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import { Github, Linkedin, Mail, Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+
+  useEffect(() => {
+    document.body.classList.toggle("light", theme === "light");
+  }, [theme]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,17 +43,24 @@ const Navigation = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const handleThemeToggle = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   return (
     <>
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-background/80 backdrop-blur-lg border-b border-border"
-            : "bg-transparent"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+            ? "bg-background bg-opacity-80 backdrop-blur-md border-b border-border"
+            : "bg-transparent bg-opacity-80 backdrop-blur-md border-b border-border"
+          }`}
+          //  className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background bg-opacity-80 backdrop-blur-md border-b border-border"
+          // }`}
+
+
       >
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
@@ -77,7 +89,7 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* Social Links - Desktop */}
+          {/* Social Links - Desktop + Theme Toggle */}
           <div className="hidden md:flex items-center space-x-4">
             {socialLinks.map((social, index) => (
               <motion.a
@@ -93,6 +105,15 @@ const Navigation = () => {
                 <social.icon className="w-5 h-5" />
               </motion.a>
             ))}
+            {/* Theme Toggle Button */}
+            <button
+              onClick={handleThemeToggle}
+              className="p-2 rounded-full bg-card/50 backdrop-blur-sm border border-border hover:border-primary transition-all duration-300"
+              aria-label="Toggle theme"
+              type="button"
+            >
+              {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -127,7 +148,7 @@ const Navigation = () => {
               {item.name}
             </button>
           ))}
-          
+
           <div className="flex items-center space-x-4 pt-6 border-t border-border">
             {socialLinks.map((social) => (
               <a
@@ -139,6 +160,15 @@ const Navigation = () => {
                 <social.icon className="w-5 h-5" />
               </a>
             ))}
+            {/* Theme Toggle Button for Mobile */}
+            <button
+              onClick={handleThemeToggle}
+              className="p-2 rounded-full bg-card/50 backdrop-blur-sm border border-border hover:border-primary transition-all duration-300"
+              aria-label="Toggle theme"
+              type="button"
+            >
+              {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </motion.div>

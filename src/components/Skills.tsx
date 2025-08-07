@@ -186,7 +186,7 @@ const Skills = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
               {[
                 { number: "5+", text: "Years of Experience" },
-                { number: "50+", text: "Projects Completed" },
+                { number: "10+", text: "Projects Completed" },
                 { number: "20+", text: "Technologies Mastered" },
               ].map((stat, index) => (
                 <motion.div

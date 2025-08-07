@@ -9,7 +9,7 @@ import Contact from "@/components/Contact";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background relative overflow-x-hidden">
+    <div className="min-h-screen bg-background relative overflow-x-hidden w-full h-screen">
       {/* Global Particles Background */}
       <ParticlesBackground />
       
