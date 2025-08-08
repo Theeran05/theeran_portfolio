@@ -56,12 +56,12 @@ const About = () => {
                   variants={itemVariants}
                   className="text-lg text-foreground leading-relaxed"
                 >
-                  Hello! I'm a passionate and detail-oriented full-stack web developer with hands-on experience in building dynamic, responsive, and user-centric web applications. My journey in tech began with curiosity and has evolved into a mission to craft clean, scalable, and high-performing solutions across the stack.
+                  Hello! My name is <b>Theeran</b> I'm a passionate and detail-oriented full-stack web developer with hands-on experience in building dynamic, responsive, and user-centric web applications. My journey in tech began with curiosity and has evolved into a mission to craft clean, scalable, and high-performing solutions across the stack.
                 </motion.p>
                 
                 <motion.p
                   variants={itemVariants}
-                  className="text-lg text-foreground leading-relaxed"
+                  className="text-lg text-foreground leading-relaxed mt-3"
                 >
                   I specialize in React.js, Java, Spring Boot, and MySQL, and have also worked with ASP.NET Web API, giving me a well-rounded understanding of both frontend and backend technologies. I enjoy developing intuitive UIs with frameworks like Ant Design, as well as designing secure RESTful APIs and optimizing databases.
                 </motion.p>

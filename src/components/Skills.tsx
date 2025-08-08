@@ -13,11 +13,11 @@ const Skills = () => {
       icon: Code2,
       color: "from-blue-400 to-cyan-400",
       skills: [
-        { name: "React/Next.js", level: 95 },
-        { name: "TypeScript", level: 90 },
-        { name: "Vue.js", level: 85 },
-        { name: "Tailwind CSS", level: 92 },
-        { name: "Three.js", level: 80 },
+        { name: "React.js", level: 95 },
+        { name: "JavaScript", level: 90 },
+        { name: "TypeScript", level: 85 },
+        { name: "Bootstrap 5", level: 92 },
+        { name: "Tailwind CSS", level: 80 },
         { name: "Framer Motion", level: 88 },
       ],
     },
@@ -26,12 +26,13 @@ const Skills = () => {
       icon: Server,
       color: "from-green-400 to-emerald-400",
       skills: [
-        { name: "Node.js", level: 92 },
-        { name: "Express.js", level: 90 },
-        { name: "Python/Django", level: 85 },
-        { name: "GraphQL", level: 82 },
-        { name: "REST APIs", level: 95 },
-        { name: "Microservices", level: 78 },
+        { name: "Java", level: 90 },
+        { name: "C#", level: 90 },
+        { name: "ASP .NET", level: 92 },
+        { name: "Spring boot", level: 85 },
+        { name: "REST APIs", level: 82 },
+        { name: "Microservices", level: 95 },
+        // { name: "", level: 78 },
       ],
     },
     {
@@ -39,12 +40,8 @@ const Skills = () => {
       icon: Database,
       color: "from-purple-400 to-pink-400",
       skills: [
-        { name: "PostgreSQL", level: 90 },
-        { name: "MongoDB", level: 88 },
-        { name: "Redis", level: 82 },
         { name: "MySQL", level: 85 },
-        { name: "Prisma", level: 87 },
-        { name: "Supabase", level: 90 },
+        { name: "Microsoft SQL Server", level: 88 },
       ],
     },
     {
@@ -53,39 +50,39 @@ const Skills = () => {
       color: "from-orange-400 to-red-400",
       skills: [
         { name: "Docker", level: 85 },
-        { name: "AWS", level: 80 },
+        // { name: "AWS", level: 80 },
         { name: "Vercel", level: 92 },
         { name: "GitHub Actions", level: 88 },
         { name: "Nginx", level: 75 },
         { name: "Linux", level: 85 },
       ],
     },
-    {
-      title: "Design",
-      icon: Palette,
-      color: "from-yellow-400 to-orange-400",
-      skills: [
-        { name: "Figma", level: 85 },
-        { name: "UI/UX Design", level: 80 },
-        { name: "Responsive Design", level: 95 },
-        { name: "Animation", level: 88 },
-        { name: "Prototyping", level: 82 },
-        { name: "Accessibility", level: 85 },
-      ],
-    },
-    {
-      title: "Mobile",
-      icon: Smartphone,
-      color: "from-indigo-400 to-purple-400",
-      skills: [
-        { name: "React Native", level: 85 },
-        { name: "Expo", level: 88 },
-        { name: "Capacitor", level: 80 },
-        { name: "PWA", level: 90 },
-        { name: "App Store", level: 75 },
-        { name: "Push Notifications", level: 82 },
-      ],
-    },
+    // {
+    //   title: "Design",
+    //   icon: Palette,
+    //   color: "from-yellow-400 to-orange-400",
+    //   skills: [
+    //     { name: "Figma", level: 85 },
+    //     { name: "UI/UX Design", level: 80 },
+    //     { name: "Responsive Design", level: 95 },
+    //     { name: "Animation", level: 88 },
+    //     { name: "Prototyping", level: 82 },
+    //     { name: "Accessibility", level: 85 },
+    //   ],
+    // },
+    // {
+    //   title: "Mobile",
+    //   icon: Smartphone,
+    //   color: "from-indigo-400 to-purple-400",
+    //   skills: [
+    //     { name: "React Native", level: 85 },
+    //     { name: "Expo", level: 88 },
+    //     { name: "Capacitor", level: 80 },
+    //     { name: "PWA", level: 90 },
+    //     { name: "App Store", level: 75 },
+    //     { name: "Push Notifications", level: 82 },
+    //   ],
+    // },
   ];
 
   const containerVariants = {
@@ -160,7 +157,7 @@ const Skills = () => {
                           {skill.level}%
                         </span>
                       </div>
-                      
+
                       <div className="h-2 bg-muted rounded-full overflow-hidden">
                         <motion.div
                           initial={{ width: "0%" }}
@@ -185,7 +182,7 @@ const Skills = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
               {[
-                { number: "5+", text: "Years of Experience" },
+                { number: "1+", text: "Years of Experience" },
                 { number: "10+", text: "Projects Completed" },
                 { number: "20+", text: "Technologies Mastered" },
               ].map((stat, index) => (

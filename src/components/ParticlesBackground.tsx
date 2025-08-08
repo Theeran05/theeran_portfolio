@@ -1,193 +1,61 @@
-// import { useCallback } from "react";
-// import { loadSlim } from "tsparticles-slim";
-// import type { Container, Engine } from "tsparticles-engine";
-// import Particles from "react-particles";
-
-// const ParticlesBackground = () => {
-//   const particlesInit = useCallback(async (engine: Engine) => {
-//     await loadSlim(engine);
-//   }, []);
-
-//   const particlesLoaded = useCallback(async (container: Container | undefined) => {
-//     console.log("Particles loaded:", container);
-//   }, []);
-
-//   return (
-//     <Particles
-//       id="tsparticles"
-//       init={particlesInit}
-//       loaded={particlesLoaded}
-//       className="absolute inset-0 -z-10"
-//       options={{
-//         background: {
-//           color: {
-//             value: "transparent",
-//           },
-//         },
-//         fpsLimit: 120,
-//         interactivity: {
-//           events: {
-//             onClick: {
-//               enable: true,
-//               mode: "push",
-//             },
-//             onHover: {
-//               enable: true,
-//               mode: "repulse",
-//             },
-//             resize: true,
-//           },
-//           modes: {
-//             push: {
-//               quantity: 4,
-//             },
-//             repulse: {
-//               distance: 100,
-//               duration: 0.4,
-//             },
-//           },
-//         },
-//          particles: {
-//             color: {
-//               value: ["#00CCFF", "#B347D9", "#4FC3F7", "#E91E63"],
-//             },
-//             links: {
-//               color: "#00CCFF",
-//               distance: 150,
-//               enable: true,
-//               opacity: 0.4,
-//               width: 1.5,
-//             },
-//           move: {
-//             direction: "none",
-//             enable: true,
-//             outModes: {
-//               default: "bounce",
-//             },
-//             random: false,
-//             speed: 1,
-//             straight: false,
-//           },
-//           number: {
-//             density: {
-//               enable: true,
-//               area: 800,
-//             },
-//             value: 80,
-//           },
-//           opacity: {
-//              value: 0.8,
-//              random: {
-//                enable: true,
-//                minimumValue: 0.3,
-//              },
-//              animation: {
-//                enable: true,
-//                speed: 1.5,
-//                minimumValue: 0.3,
-//                sync: false,
-//              },
-//            },
-//           shape: {
-//             type: "circle",
-//           },
-//           size: {
-//             value: { min: 1, max: 3 },
-//             animation: {
-//               enable: true,
-//               speed: 2,
-//               minimumValue: 0.5,
-//               sync: false,
-//             },
-//           },
-//         },
-//         detectRetina: true,
-//       }}
-//     />
-//   );
-// };
-
-// export default ParticlesBackground;
-import { useCallback } from "react";
+// src/components/Particles.tsx
+import React from "react";
 import Particles from "react-particles";
 import { loadSlim } from "tsparticles-slim";
-import type { Engine, Container } from "tsparticles-engine";
+import type { Engine } from "tsparticles-engine";
+import { useCallback } from "react";
 
-const ParticlesBackground = () => {
+const ParticleBackground: React.FC = () => {
   const particlesInit = useCallback(async (engine: Engine) => {
     await loadSlim(engine);
   }, []);
 
-  const particlesLoaded = useCallback(async (container: Container | undefined) => {
-    console.log("Particles loaded:", container);
-  }, []);
-
   return (
-    <Particles
-      id="tsparticles"
-      init={particlesInit}
-      loaded={particlesLoaded}
-      className="absolute top-0 left-0 w-full h-screen -z-10"
-      options={{
-        background: {
-          color: { value: "transparent" },
-        },
-        fpsLimit: 120,
-        interactivity: {
-          events: {
-            onClick: { enable: true, mode: "push" },
-            onHover: { enable: true, mode: "repulse" },
-            resize: true,
+    <div className="fixed top-0 left-0 w-full h-full min-h-screen -z-10">
+      <Particles
+        id="tsparticles"
+        init={particlesInit}
+        options={{
+          fullScreen: {
+            enable: true, // ✅ This makes it fill the whole screen by default
+            zIndex: -1,   // ✅ Pushes it behind everything else
           },
-          modes: {
-            push: { quantity: 4 },
-            repulse: { distance: 100, duration: 0.4 },
-          },
-        },
-        particles: {
-          color: { value: ["#00CCFF", "#B347D9", "#4FC3F7", "#E91E63"] },
-          links: {
-            color: "#00CCFF",
-            distance: 150,
-            enable: true,
-            opacity: 0.4,
-            width: 1.5,
-          },
-          move: {
-            enable: true,
-            speed: 1,
-            direction: "none",
-            outModes: { default: "bounce" },
-          },
-          number: {
-            value: 80,
-            density: { enable: true, area: 800 },
-          },
-          opacity: {
-            value: 0.8,
-            random: { enable: true, minimumValue: 0.3 },
-            animation: {
+          background: { color: { value: "transparent" } },
+          particles: {
+            number: { value: 100, density: { enable: true, area: 800 } },
+            color: { value: "#00CCFF" },
+            shape: { type: "circle" },
+            size: { value: { min: 0.5, max: 2 } }, // Smaller particles
+            opacity: { value: 0.2 },              // Softer transparency
+
+            links: {
               enable: true,
-              speed: 1.5,
-              minimumValue: 0.3,
-              sync: false,
+              distance: 130,
+              color: "#00CCFF",
+              opacity: 0.5, // Much softer lines
+              width: 0.5,   // Thinner connection lines
             },
-          },
-          shape: { type: "circle" },
-          size: {
-            value: { min: 1, max: 3 },
-            animation: {
+            move: {
               enable: true,
               speed: 2,
-              minimumValue: 0.5,
-              sync: false,
+              direction: "none",
+              outModes: { default: "bounce" },
             },
           },
-        },
-        detectRetina: true,
-      }}
-    />
+          interactivity: {
+            events: {
+              onHover: { enable: true, mode: "repulse" },
+            },
+            modes: {
+              repulse: { distance: 299, duration: 0.4 },
+            },
+          },
+          detectRetina: true,
+        }}
+      />
+    </div>
   );
 };
 
-export default ParticlesBackground;
+
+export default ParticleBackground;

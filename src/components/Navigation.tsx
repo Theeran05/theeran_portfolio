@@ -69,7 +69,7 @@ const Navigation = () => {
             className="text-2xl font-bold text-gradient-neon cursor-pointer"
             onClick={() => scrollToSection("#home")}
           >
-            Portfolio
+            Theeran Portfolio
           </motion.div>
 
           {/* Desktop Navigation */}

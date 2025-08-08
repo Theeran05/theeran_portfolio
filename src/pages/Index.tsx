@@ -9,9 +9,15 @@ import Contact from "@/components/Contact";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background relative overflow-x-hidden w-full h-screen">
+    <div className="min-h-screen bg-background bg-slate-900 relative overflow-x-hidden w-full">
+    {/* <div className="relative min-h-screen overflow-hidden"> */}
       {/* Global Particles Background */}
-      <ParticlesBackground />
+      <div className="absolute inset-0 z-0">
+        <ParticlesBackground />
+      </div>
+
+
+      {/* Main Content */}
       
       {/* Navigation */}
       <Navigation />
