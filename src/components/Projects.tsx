@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { ExternalLink, Github, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Helmet } from "react-helmet";
 
 const Projects = () => {
   const ref = useRef(null);
@@ -92,6 +93,60 @@ const Projects = () => {
   };
 
   return (
+    <>
+    <Helmet>
+                  {/* Basic Meta */}
+          <meta charSet="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>Projects page</title>
+          <meta name="description"
+            content="Explore Theeran's portfolio: Full Stack Developer, React & TypeScript expert. View projects, skills, and GitHub contributions." />
+
+          <meta name="author" content="Theeran" />
+          <meta name="robots" content="index, follow" />
+          <meta name="keywords"
+            content="Theeran Portfolio, Theeran, Full Stack Developer, React Developer, TypeScript Expert, JavaScript Developer, Web Development, GitHub Projects" />
+
+          {/* Canonical URL */}
+          <link rel="canonical" href="https://theeran-portfolio.web.app/" />
+
+          {/* Favicon */}
+          <link rel="icon" href="/image/Letter_T_Thunder_Logo-removebg-preview.png" type="image/png" />
+
+          {/* Open Graph (For Facebook, WhatsApp, LinkedIn) */}
+          <meta property="og:title" content="Theeran Portfolio – Full Stack Developer | React & TypeScript Expert" />
+          <meta property="og:description"
+            content="Explore Theeran's portfolio: Full Stack Developer, React & TypeScript expert. View projects, skills, and GitHub contributions." />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content="https://theeran-portfolio.web.app/" />
+          <meta property="og:image" content="https://theeran-portfolio.web.app/image/Letter-T-Thunder-Logo.jpg" />
+
+          {/* Twitter Card (For Twitter/X) */}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content="Theeran Portfolio – Full Stack Developer | React & TypeScript Expert" />
+          <meta name="twitter:description"
+            content="Explore Theeran's portfolio: Full Stack Developer, React & TypeScript expert. View projects, skills, and GitHub contributions." />
+          <meta name="twitter:image" content="https://theeran-portfolio.web.app/images/letter-t-thunder-logo.jpg" />
+
+          {/* GitHub Profile (Schema Markup)  */}
+          {/* <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Theeran",
+            "url": "https://theeran-portfolio.web.app/",
+            "image": "https://theeran-portfolio.web.app/images/letter-t-thunder-logo.jpg",
+            "jobTitle": "Full Stack Developer",
+            "knowsAbout": ["React", "TypeScript", "JavaScript", "Web Development", "Frontend", "Backend"],
+            "sameAs": [
+            "https://github.com/Theeran05",
+            "https://www.linkedin.com/in/theeran-a-09307931b/"
+            ]
+        }
+          </script> */}
+        
+      </Helmet>
+    
     <section id="projects" className="py-20 relative">
       <div className="container mx-auto px-6" ref={ref}>
         <motion.div
@@ -218,6 +273,7 @@ const Projects = () => {
         </motion.div>
       </div>
     </section>
+    </>
   );
 };
 

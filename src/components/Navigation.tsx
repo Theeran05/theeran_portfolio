@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Github, Linkedin, Mail, Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Logo from '/image/Letter_T_Thunder_Logo-removebg-preview.png'; // Adjust the path as necessary
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,11 +55,13 @@ const Navigation = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-            ? "bg-background bg-opacity-80 backdrop-blur-md border-b border-border"
-            : "bg-transparent bg-opacity-80 backdrop-blur-md border-b border-border"
+          // ? "bg-background bg-opacity-80 backdrop-blur-md border-b border-border"
+          // : "bg-transparent bg-opacity-80 border-b border-border"
+          ? "dark:bg-black/30 backdrop-blur-md border-b border-border"
+          : "bg-transparent"
           }`}
-          //  className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background bg-opacity-80 backdrop-blur-md border-b border-border"
-          // }`}
+      //  className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background bg-opacity-80 backdrop-blur-md border-b border-border"
+      // }`}
 
 
       >
@@ -69,8 +72,20 @@ const Navigation = () => {
             className="text-2xl font-bold text-gradient-neon cursor-pointer"
             onClick={() => scrollToSection("#home")}
           >
-            Theeran Portfolio
+            <span className="text-2xl font-bold text-gradient-neon">Theeran Portfolio</span>
           </motion.div>
+          {/* <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="cursor-pointer flex items-center"
+            onClick={() => scrollToSection("#home")}
+          >
+            <img
+              src={Logo}
+              alt="Theeran Portfolio Logo"
+              className="w-14 h-14 object-contain rounded-full mr-1"
+            />
+            <span className="text-2xl font-bold text-gradient-neon">Theeran Portfolio</span>
+          </motion.div> */}
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">

@@ -40,7 +40,7 @@ const Index = () => {
         <div className="container mx-auto px-6 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-sm text-muted-foreground mb-4 md:mb-0">
-              © 2024 Your Name. Built with React, Three.js, and Framer Motion.
+              © 2025 Theeran. Built with React, Three.js, and Framer Motion.
             </div>
             <div className="flex space-x-4 text-sm text-muted-foreground">
               <span>Made with ❤️ using modern web technologies</span>
