@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Github, Linkedin, Mail, Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from '/image/Letter_T_Thunder_Logo-removebg-preview.png'; // Adjust the path as necessary
+import ParticleBackground from "./ParticlesBackground";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -198,6 +199,7 @@ const Navigation = () => {
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
+      <ParticleBackground theme={theme} />
     </>
   );
 };

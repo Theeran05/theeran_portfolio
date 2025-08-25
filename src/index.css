@@ -118,6 +118,7 @@
 
   body {
     @apply bg-background text-foreground font-inter antialiased;
+    /* color: hsl(var(--foreground)); */
     background: hsl(var(--background));
     background-image: 
       radial-gradient(circle at 20% 80%, hsl(var(--neon-purple) / 0.1) 0%, transparent 50%),

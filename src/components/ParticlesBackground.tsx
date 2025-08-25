@@ -5,7 +5,14 @@ import { loadSlim } from "tsparticles-slim";
 import type { Engine } from "tsparticles-engine";
 import { useCallback } from "react";
 
-const ParticleBackground: React.FC = () => {
+interface ParticleBackgroundProps {
+  theme: "light" | "dark";  // <-- add props type
+}
+// const ParticleBackground: React.FC = () => {
+//   const particlesInit = useCallback(async (engine: Engine) => {
+//     await loadSlim(engine);
+//   }, []);
+const ParticleBackground: React.FC<ParticleBackgroundProps> = ({ theme }) => {
   const particlesInit = useCallback(async (engine: Engine) => {
     await loadSlim(engine);
   }, []);
@@ -20,7 +27,11 @@ const ParticleBackground: React.FC = () => {
             enable: true, // ✅ This makes it fill the whole screen by default
             zIndex: -1,   // ✅ Pushes it behind everything else
           },
-          background: { color: { value: "transparent" } },
+          // background: { color: { value: "transparent" } },
+          // background: { color: { value: "#F4F4F4" } },
+          background: {
+            color: { value: theme === "light" ? "#F4F4F4" : "#0F172A" },
+          },
           particles: {
             number: { value: 100, density: { enable: true, area: 800 } },
             color: { value: "#00CCFF" },

@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://theeran-portfolio.web.app/sitemap.xml
+
