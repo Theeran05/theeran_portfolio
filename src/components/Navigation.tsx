@@ -32,8 +32,8 @@ const Navigation = () => {
   ];
 
   const socialLinks = [
-    { icon: Github, href: "#", label: "GitHub" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
+    { icon: Github, href: "https://github.com/Theeran05", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/theeran-a-", label: "LinkedIn" },
     { icon: Mail, href: "#contact", label: "Email" },
   ];
 
