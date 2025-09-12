@@ -33,8 +33,9 @@ const Navigation = () => {
 
   const socialLinks = [
     { icon: Github, href: "https://github.com/Theeran05", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/theeran-a-", label: "LinkedIn" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/theeran-a-webdev", label: "LinkedIn" },
     { icon: Mail, href: "#contact", label: "Email" },
+
   ];
 
   const scrollToSection = (href: string) => {
