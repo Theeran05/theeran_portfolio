@@ -19,7 +19,7 @@ const Skills = () => {
         { name: "TypeScript", level: 85 },
         { name: "Bootstrap 5", level: 92 },
         { name: "Tailwind CSS", level: 80 },
-        { name: "Framer Motion", level: 88 },
+        { name: "Next.js", level: 88 },
       ],
     },
     {
@@ -53,10 +53,10 @@ const Skills = () => {
         { name: "Docker", level: 85 },
         { name: "Zoho catalyst", level: 85 },
         { name: "Render", level: 85 },
-        // { name: "AWS", level: 80 },
+        { name: "Netlify", level: 80 },
         { name: "Vercel", level: 92 },
+        { name: "Google Firebase", level: 88 },
         { name: "GitHub Actions", level: 88 },
-        { name: "Nginx", level: 40 },
       ],
     },
     {
@@ -69,7 +69,6 @@ const Skills = () => {
         { name: "UI/UX Design", level: 80 },
         { name: "Responsive Design", level: 95 },
         { name: "Animation", level: 88 },
-        { name: "Accessibility", level: 85 },
       ],
     },
     // {
