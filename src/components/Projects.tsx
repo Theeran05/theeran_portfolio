@@ -11,6 +11,28 @@ const Projects = () => {
 
   const projects = [
     {
+      title: "HR Policy RAG AI Assistant",
+      description:
+        "An AI chatbot that answers employee questions about an HR policy PDF using Retrieval-Augmented Generation. A FastAPI backend reads the PDF, splits it into overlapping 900-character chunks, embeds them and stores the vectors in Pinecone. Each question is embedded, the top matching chunks are retrieved, and an LLM (via OpenRouter) answers strictly from that context, saying so when the document has no answer instead of guessing. The chat UI, built in plain HTML, CSS and JavaScript, renders Markdown answers, shows the source chunks behind each reply, lets you tune top_k, and shows live API health. Deployed on Vercel.",
+      tech: [
+        "Python",
+        "FastAPI",
+        "RAG",
+        "Pinecone",
+        "OpenRouter LLM",
+        "Embeddings",
+        "PyPDF",
+        "JavaScript",
+        "HTML/CSS",
+        "Vercel",
+      ],
+      image: "/image/HR_RAG_AI.png",
+      gradient: "gradient-3",
+      github: "https://github.com/Theeran05/RAG_chatbot.git",
+      live: "https://rag-chatbot-psi-three.vercel.app/",
+      featured: true,
+    },
+    {
       title: "QR Generator",
       description:
         "A modern QR code generator built with React and TypeScript...",
@@ -20,12 +42,12 @@ const Projects = () => {
       gradient: "gradient-1",
       github: "https://github.com/Theeran05/qr-flash-craft.git",
       live: "https://qrcraft-theeran.web.app/",
-      featured: true,
+      featured: false,
     },
     {
       title: "Simple Kanban Task Manager",
       description: "A lightweight Kanban-style task management application built with React and Tailwind CSS. Diclaimer: This is a simple project for learning purpose and It's only works on the desktop version.",
-      tech: ["React", "Typescript", "Tailwand CSS","Dnd kit","Firebase"],
+      tech: ["React", "Typescript", "Tailwand CSS", "Dnd kit", "Firebase"],
       image: "/image/kanbanboard.png",
       gradient: "gradient-5",
       github: "https://github.com/Theeran05/Simple-Kanban-Task-Manager",
@@ -35,7 +57,7 @@ const Projects = () => {
     {
       title: "Weather Dashboard",
       description: "Weather forecast application with interactive maps, location-based forecasts, and beautiful data visualizations.",
-      tech: ["React", "Javascript", "Weather API","Firebase"],
+      tech: ["React", "Javascript", "Weather API", "Firebase"],
       image: "/image/weatherproject.png",
       gradient: "gradient-5",
       github: "https://github.com/Theeran05/Weather-App.git",
@@ -110,17 +132,15 @@ const Projects = () => {
                     key={project.title}
                     variants={itemVariants}
                     whileHover={{ y: -10 }}
-                    className={`group relative rounded-2xl border border-border/50 backdrop-blur-sm overflow-hidden hover:border-primary/50 transition-all duration-500 hover:glow-cyan ${
-                      project.featured ? "lg:col-span-2" : ""
-                    }`}
+                    className={`group relative h-full flex flex-col rounded-2xl border border-border/50 backdrop-blur-sm overflow-hidden hover:border-primary/50 transition-all duration-500 hover:glow-cyan ${project.featured ? "lg:col-span-2" : ""
+                      }`}
                   >
                     {/* Project Image */}
                     <div
-                      className={`h-48 ${
-                        project.featured ? "lg:h-64" : ""
-                      } relative overflow-hidden ${getGradientClass(
-                        project.gradient
-                      )}`}
+                      className={`h-48 ${project.featured ? "lg:h-64" : ""
+                        } relative overflow-hidden ${getGradientClass(
+                          project.gradient
+                        )}`}
                     >
                       {!imgError && project.image ? (
                         <img
@@ -161,12 +181,12 @@ const Projects = () => {
                     </div>
 
                     {/* Project Content */}
-                    <div className="p-6 bg-card/50 backdrop-blur-sm">
+                    <div className="p-6 bg-card/50 backdrop-blur-sm flex flex-col flex-1">
                       <h3 className="text-xl font-semibold mb-3 text-gradient-neon group-hover:text-primary transition-colors">
                         {project.title}
                       </h3>
 
-                      <p className="text-muted-foreground mb-4 leading-relaxed">
+                      <p className="text-muted-foreground mb-4 leading-relaxed line-clamp-4 min-h-[6rem]">
                         {project.description}
                       </p>
 
@@ -183,7 +203,7 @@ const Projects = () => {
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="flex space-x-3">
+                      <div className="flex space-x-3 mt-auto pt-2">
                         <Button
                           variant="outline"
                           size="sm"

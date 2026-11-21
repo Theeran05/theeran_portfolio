@@ -161,7 +161,7 @@ const Hero3D = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto"
           >
-            Full-Stack Web Developer
+            Full-Stack Java Developer
           </motion.p>
 
           <motion.div
@@ -219,7 +219,7 @@ const Hero3D = () => {
         className="absolute bottom-10 left-10 hidden lg:block"
       >
         <div className="flex flex-col space-y-4">
-          {["React", "ASP.Net Web API", "Spring boot", "Mysql","SQL Server"].map((tech, index) => (
+          {["React", "Spring boot", "Mysql","Oracle SQL"].map((tech, index) => (
             <motion.div
               key={tech}
               initial={{ x: -50, opacity: 0 }}
