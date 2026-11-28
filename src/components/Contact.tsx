@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, MessageSquare, Send, User, MapPin, Phone } from "lucide-react";
+import { Mail, MessageSquare, Send, User, MapPin, Phone, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -333,9 +333,15 @@ const Contact = () => {
                   <Button
                     variant="outline"
                     className="border-primary/50 text-primary hover:bg-primary/10"
+                    asChild
                   >
-                    <Mail className="w-4 h-4 mr-2" />
-                    Download Resume
+                    <a
+                      href="/Resume_PDF/Theeran_A_Java_Backend_Developer_Resume.pdf"
+                      download="Theeran_A_Resume.pdf"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Download Resume
+                    </a>
                   </Button>
                 </motion.div>
 

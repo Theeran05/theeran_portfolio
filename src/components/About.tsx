@@ -24,10 +24,10 @@ const About = () => {
   };
 
   const stats = [
-    { icon: Code, value: "10+", label: "Projects Completed" },
-    { icon: Coffee, value: "200+", label: "Cups of Coffee" },
-    { icon: Heart, value: "1+", label: "Years Experience" },
-    { icon: Lightbulb, value: "∞", label: "Ideas Generated" },
+    { icon: Code, value: "50+", label: "APIs Migrated to REST" },
+    { icon: Lightbulb, value: "50-70%", label: "API Performance Gain" },
+    { icon: Heart, value: "2+", label: "Years Experience" },
+    { icon: Coffee, value: "100+", label: "Concurrent Users Tested" },
   ];
 
   return (
@@ -111,14 +111,14 @@ const About = () => {
                     variants={itemVariants}
                     className="text-lg text-foreground leading-relaxed"
                   >
-                    Hello! My name is <b>Theeran . A</b> I'm a passionate and detail-oriented full-stack web developer with hands-on experience in building dynamic, responsive, and user-centric web applications. My journey in tech began with curiosity and has evolved into a mission to craft clean, scalable, and high-performing solutions across the stack.
+                    Hello! My name is <b>Theeran . A</b> I'm a Java Backend Developer with 2+ years of experience at CloudLogic Technology, building and maintaining enterprise applications with Java, Spring Boot, Spring Data JPA, Hibernate, and Oracle Database. I've worked on banking and wealth management applications, covering API integration, testing, and production support.
                   </motion.p>
 
                   <motion.p
                     variants={itemVariants}
                     className="text-lg text-foreground leading-relaxed mt-3"
                   >
-                    I specialize in React.js, Java, Spring Boot, and MySQL, and have also worked with ASP.NET Web API, giving me a well-rounded understanding of both frontend and backend technologies. I enjoy developing intuitive UIs with frameworks like Ant Design, as well as designing secure RESTful APIs and optimizing databases.
+                    I migrated 50+ legacy APIs to RESTful services and contributed to 50%-70% performance improvements through Oracle query optimization, database indexing, and application-level tuning. I also work with MySQL and React JS, and I'm comfortable with performance testing using JMeter.
                   </motion.p>
                 </div>
 
@@ -128,12 +128,12 @@ const About = () => {
                   </h3>
                   <ul className="space-y-3">
                     {[
-                      "Frontend Development using React.js, HTML, CSS, and JavaScript",
-                      "Backend Development with Java, Spring Boot, and ASP.NET Web API (C#)",
-                      "Database Design & Management with MySQL and Microsoft SQL Server",
-                      "Version Control & Collaboration using GitHub and GitLab",
-                      "Building and Integrating RESTful APIs",
-                      "Deployment & Maintenance of live web applications"
+                      "Building and migrating RESTful APIs with Java, Spring Boot, and Spring MVC",
+                      "Persistence layer with Spring Data JPA and Hibernate",
+                      "Oracle and MySQL: SQL tuning, query optimization, and database indexing",
+                      "Performance testing and API testing with JMeter, Postman, and Swagger",
+                      "Clean layered code: controller, service, and repository refactoring",
+                      "Frontend integration with React JS, HTML5, CSS3, and Bootstrap"
                     ].map((skill, index) => (
                       <motion.li
                         key={skill}
